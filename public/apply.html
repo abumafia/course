@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Teacher Apply — CourseHub</title>
+  <meta name="description" content="O‘qituvchi bo‘lish uchun ariza topshirish." />
+  <meta name="theme-color" content="#0b1220" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { sans: ["Manrope","ui-sans-serif","system-ui"] } } } }
+  </script>
+
+  <style>
+    .bg-grid{
+      background-image:
+        radial-gradient(1200px 600px at 15% 15%, rgba(99,102,241,.22), transparent 55%),
+        radial-gradient(1000px 520px at 85% 25%, rgba(34,211,238,.16), transparent 55%),
+        linear-gradient(to bottom, #070b14, #060916);
+    }
+    .glass{
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.10);
+      backdrop-filter: blur(14px);
+    }
+  </style>
+</head>
+
+<body class="bg-grid min-h-screen text-white">
+  <header class="sticky top-0 z-50">
+    <div class="mx-auto max-w-7xl px-4">
+      <div class="mt-4 glass rounded-2xl px-4 py-3 flex items-center justify-between">
+        <a href="/profile.html" class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-white/10 grid place-items-center">
+            <i class="fa-solid fa-arrow-left"></i>
+          </div>
+          <div class="leading-tight">
+            <div class="font-extrabold tracking-tight">Teacher Apply</div>
+            <div class="text-xs text-white/60">Ariza + Payment proof</div>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-2 text-sm">
+          <a href="/home.html" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition">
+            <i class="fa-solid fa-house mr-2"></i>Home
+          </a>
+          <a href="/courses.html" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition">
+            <i class="fa-solid fa-book-open mr-2"></i>Kurslar
+          </a>
+        </nav>
+
+        <a href="/payment.html" class="px-4 py-2 rounded-xl bg-indigo-500/90 hover:bg-indigo-500 transition text-sm font-semibold">
+          payment.html
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-8">
+    <section class="glass rounded-3xl p-6 md:p-10">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">O‘qituvchilikka ariza</h1>
+          <p class="text-white/60 mt-2 text-sm">
+            Ariza yuborish uchun to‘lov skrenshotini Cloudinary’ga yuklab, proof URL bilan so‘rov yuborasiz.
+          </p>
+        </div>
+        <div class="text-xs text-white/50 text-right">
+          Admin tasdiqlasa role: <span class="text-white/80 font-semibold">teacher</span> bo‘ladi.
+        </div>
+      </div>
+
+      <form id="form" class="mt-6 grid lg:grid-cols-2 gap-4">
+        <div>
+          <label class="text-sm text-white/70">Ism Familiya</label>
+          <input name="fullName" required maxlength="80"
+            class="mt-2 w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/10 outline-none focus:border-indigo-400/60"
+            placeholder="Masalan: Abumafia Developer" />
+        </div>
+
+        <div>
+          <label class="text-sm text-white/70">Username (o‘zingizniki)</label>
+          <input name="username" required maxlength="32"
+            class="mt-2 w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/10 outline-none focus:border-indigo-400/60"
+            placeholder="abumafia" />
+        </div>
+
+        <div class="lg:col-span-2">
+          <label class="text-sm text-white/70">Bio</label>
+          <textarea name="bio" rows="3" maxlength="500"
+            class="mt-2 w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/10 outline-none focus:border-indigo-400/60"
+            placeholder="O‘zingiz haqingizda qisqacha..."></textarea>
+        </div>
+
+        <div>
+          <label class="text-sm text-white/70">Fan / Yo‘nalish</label>
+          <input name="subject" required maxlength="60"
+            class="mt-2 w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/10 outline-none focus:border-indigo-400/60"
+            placeholder="Masalan: Matematika, Frontend, Node.js" />
+        </div>
+
+        <div>
+          <label class="text-sm text-white/70">Daraja / Sertifikat</label>
+          <input name="degreeOrCert" required maxlength="120"
+            class="mt-2 w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/10 outline-none focus:border-indigo-400/60"
+            placeholder="Masalan: IELTS B2 / Coursera / Universitet diplomi ..." />
+        </div>
+
+        <div>
+          <label class="text-sm text-white/70">To‘lov miqdori</label>
+          <input name="paymentAmount" type="number" min="1" required
+            class="mt-2 w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/10 outline-none focus:border-indigo-400/60"
+            placeholder="Masalan: 50000" />
+          <div class="text-xs text-white/50 mt-1">Miqdor shartli (admin siz belgilagan tarifga qarab tekshiradi).</div>
+        </div>
+
+        <div>
+          <label class="text-sm text-white/70">Payment screenshot</label>
+          <div class="mt-2 flex items-center gap-2">
+            <input id="proofFile" type="file" accept="image/*" required
+              class="block w-full text-sm text-white/70 file:mr-3 file:px-3 file:py-2 file:rounded-xl file:border-0 file:bg-white/10 file:text-white hover:file:bg-white/15">
+            <button id="uploadProof" type="button" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition text-sm">
+              Upload
+            </button>
+          </div>
+          <input id="proofUrl" name="paymentProofUrl" readonly required
+            class="mt-2 w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/10 outline-none"
+            placeholder="proof URL bu yerga tushadi" />
+        </div>
+
+        <div class="lg:col-span-2 flex flex-col md:flex-row gap-2 md:items-center md:justify-between mt-2">
+          <button class="px-6 py-3 rounded-2xl bg-indigo-500/90 hover:bg-indigo-500 transition font-semibold">
+            Arizani yuborish
+          </button>
+          <div id="msg" class="hidden rounded-2xl px-4 py-3 text-sm"></div>
+        </div>
+      </form>
+
+      <div class="mt-6 text-xs text-white/50 leading-relaxed">
+        Tavsiya: payment.html sahifasida admin karta ko‘rsatiladi va skrenshot qanday tayyorlash bo‘yicha yo‘riqnoma bor.
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const token = localStorage.getItem("token");
+    if(!token) location.href="/login.html";
+
+    function showMsg(type, text){
+      const el = document.getElementById("msg");
+      el.classList.remove("hidden");
+      el.className = "rounded-2xl px-4 py-3 text-sm " + (type==="ok"
+        ? "bg-emerald-500/15 border border-emerald-400/30 text-emerald-100"
+        : "bg-rose-500/15 border border-rose-400/30 text-rose-100");
+      el.textContent = text;
+    }
+
+    async function uploadImage(file){
+      const fd = new FormData();
+      fd.append("file", file);
+      const r = await fetch("/api/upload", { method:"POST", headers:{ Authorization:"Bearer "+token }, body: fd });
+      const d = await r.json().catch(()=>({ok:false}));
+      if(!d.ok) throw new Error(d.error || "UPLOAD_FAILED");
+      return d.url;
+    }
+
+    document.getElementById("uploadProof").addEventListener("click", async () => {
+      try{
+        const f = document.getElementById("proofFile").files[0];
+        if(!f) return showMsg("err", "Skrenshot fayl tanlang.");
+        showMsg("ok", "Yuklanmoqda...");
+        const url = await uploadImage(f);
+        document.getElementById("proofUrl").value = url;
+        showMsg("ok", "Yuklandi. Endi arizani yuboring.");
+      } catch(e){
+        showMsg("err", "Upload xatolik: " + e.message);
+      }
+    });
+
+    document.getElementById("form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const payload = Object.fromEntries(fd.entries());
+
+      if(!payload.paymentProofUrl) return showMsg("err","Avval skrenshotni upload qiling.");
+
+      try{
+        const r = await fetch("/api/teacher/apply", {
+          method: "POST",
+          headers: { "Content-Type":"application/json", Authorization: "Bearer " + token },
+          body: JSON.stringify(payload)
+        });
+        const d = await r.json().catch(()=>({ok:false}));
+
+        if(!d.ok){
+          if(d.error === "ALREADY_PENDING") return showMsg("err", "Ariza allaqachon pending holatda.");
+          if(d.error === "ALREADY_TEACHER") return showMsg("err", "Siz allaqachon teacher roldasiz.");
+          return showMsg("err", "Ariza yuborilmadi: " + (d.error || "UNKNOWN"));
+        }
+
+        showMsg("ok", "Ariza yuborildi. Admin tasdiqlashini kuting.");
+        setTimeout(()=>location.href="/profile.html", 900);
+      } catch(e){
+        showMsg("err", "Network xatolik.");
+      }
+    });
+  </script>
+</body>
+</html>

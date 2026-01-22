@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kurs — CourseHub</title>
+
+  <!-- SEO (JS orqali dynamic ham yangilanadi) -->
+  <meta name="description" content="CourseHub kurs sahifasi." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="/" />
+  <meta property="og:title" content="CourseHub Kurs" />
+  <meta property="og:description" content="Kurs haqida batafsil ma'lumot." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="" />
+
+  <meta name="theme-color" content="#0b1220" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { sans: ["Manrope","ui-sans-serif","system-ui"] } } } }
+  </script>
+
+  <style>
+    .bg-grid{
+      background-image:
+        radial-gradient(1200px 600px at 15% 15%, rgba(99,102,241,.20), transparent 55%),
+        radial-gradient(1000px 520px at 85% 25%, rgba(34,211,238,.16), transparent 55%),
+        linear-gradient(to bottom, #070b14, #060916);
+    }
+    .glass{
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.10);
+      backdrop-filter: blur(14px);
+    }
+    .chip{
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.10);
+    }
+  </style>
+</head>
+
+<body class="bg-grid min-h-screen text-white">
+  <header class="sticky top-0 z-50">
+    <div class="mx-auto max-w-7xl px-4">
+      <div class="mt-4 glass rounded-2xl px-4 py-3 flex items-center justify-between">
+        <a href="/courses.html" class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-white/10 grid place-items-center">
+            <i class="fa-solid fa-book-open"></i>
+          </div>
+          <div class="leading-tight">
+            <div class="font-extrabold tracking-tight">CourseHub</div>
+            <div class="text-xs text-white/60">Kurs sahifasi</div>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-2 text-sm">
+          <a href="/home.html" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition">
+            <i class="fa-solid fa-house mr-2"></i>Home
+          </a>
+          <a href="/messages.html" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition">
+            <i class="fa-solid fa-comments mr-2"></i>Messages
+          </a>
+          <a href="/profile.html" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition">
+            <i class="fa-solid fa-user mr-2"></i>Profil
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button id="shareBtn" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition text-sm">
+            <i class="fa-solid fa-share-nodes mr-2"></i>Ulashish
+          </button>
+          <a href="/courses.html" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition text-sm">Orqaga</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-8">
+    <div id="top" class="grid lg:grid-cols-3 gap-4">
+      <!-- Left: course info -->
+      <section class="lg:col-span-2 glass rounded-3xl p-6 md:p-8">
+        <div class="flex flex-col md:flex-row gap-4 md:items-start md:justify-between">
+          <div>
+            <div class="flex flex-wrap gap-2">
+              <span id="badgePaid" class="hidden chip px-3 py-1 rounded-full text-xs"></span>
+              <span id="badgeCat" class="chip px-3 py-1 rounded-full text-xs text-white/70"></span>
+              <span id="badgeViews" class="chip px-3 py-1 rounded-full text-xs text-white/70"></span>
+            </div>
+
+            <h1 id="title" class="mt-4 text-2xl md:text-3xl font-extrabold tracking-tight">—</h1>
+            <p id="desc" class="mt-3 text-white/70 leading-relaxed">—</p>
+
+            <div class="mt-5 flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-white/10 overflow-hidden border border-white/10">
+                <img id="teacherAvatar" class="w-full h-full object-cover" alt="">
+              </div>
+              <div class="leading-tight">
+                <div class="font-semibold">
+                  <a id="teacherLink" class="hover:underline" href="#">@teacher</a>
+                </div>
+                <div id="teacherBio" class="text-xs text-white/60 line-clamp-2">—</div>
+              </div>
+              <div class="ml-auto flex gap-2">
+                <button id="followBtn" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition text-sm hidden">
+                  Obuna bo‘lish
+                </button>
+                <button id="messageBtn" class="px-4 py-2 rounded-xl bg-indigo-500/90 hover:bg-indigo-500 transition text-sm font-semibold hidden">
+                  Xabar yozish
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="w-full md:w-72">
+            <div class="aspect-video rounded-2xl overflow-hidden border border-white/10 bg-black/40">
+              <img id="cover" class="w-full h-full object-cover" alt="">
+            </div>
+
+            <div class="mt-3 flex gap-2">
+              <button id="buyBtn" class="w-full px-4 py-3 rounded-2xl bg-amber-500/90 hover:bg-amber-500 transition font-semibold hidden">
+                Sotib olish
+              </button>
+              <button id="openLessons" class="w-full px-4 py-3 rounded-2xl bg-white/10 hover:bg-white/15 transition font-semibold">
+                Lessonlar
+              </button>
+            </div>
+
+            <div id="buyHint" class="mt-3 text-xs text-white/60 hidden">
+              Pullik kurs bo‘lsa, avval balansni to‘ldiring: Profil → Add Funds.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: lesson list -->
+      <aside class="glass rounded-3xl p-6 md:p-8">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-xs text-white/60">Lessonlar</div>
+            <div class="text-xl font-extrabold mt-1"><span id="lessCount">—</span> ta</div>
+          </div>
+          <div class="w-10 h-10 rounded-2xl bg-white/10 grid place-items-center">
+            <i class="fa-solid fa-list-check"></i>
+          </div>
+        </div>
+
+        <div id="lessons" class="mt-4 space-y-2"></div>
+      </aside>
+    </div>
+
+    <!-- Player + content -->
+    <section class="mt-6 grid lg:grid-cols-3 gap-4">
+      <div class="lg:col-span-2 glass rounded-3xl p-6 md:p-8">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <div class="text-xs text-white/60">YouTube Preview</div>
+            <div id="playerTitle" class="text-xl font-extrabold mt-1">Lesson tanlang</div>
+          </div>
+          <div class="text-xs text-white/50">
+            Kurs ichida video + matn + test.
+          </div>
+        </div>
+
+        <div class="mt-4 rounded-2xl overflow-hidden border border-white/10 bg-black/40 aspect-video">
+          <iframe id="yt"
+            class="w-full h-full"
+            src=""
+            title="YouTube video player"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+        </div>
+
+        <div class="mt-5">
+          <div class="flex items-center justify-between">
+            <div class="font-semibold">Darslik matni</div>
+            <button id="copyText" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition text-xs">
+              <i class="fa-solid fa-copy mr-2"></i>Nusxa olish
+            </button>
+          </div>
+          <div id="text" class="mt-3 text-white/70 text-sm leading-relaxed whitespace-pre-wrap">—</div>
+        </div>
+      </div>
+
+      <div class="glass rounded-3xl p-6 md:p-8">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-xs text-white/60">Quiz</div>
+            <div class="text-xl font-extrabold mt-1">Testlar</div>
+          </div>
+          <div class="w-10 h-10 rounded-2xl bg-white/10 grid place-items-center">
+            <i class="fa-solid fa-clipboard-question"></i>
+          </div>
+        </div>
+
+        <div id="quiz" class="mt-4 space-y-3"></div>
+
+        <div class="mt-4 flex gap-2">
+          <button id="checkQuiz" class="w-full px-4 py-3 rounded-2xl bg-indigo-500/90 hover:bg-indigo-500 transition font-semibold">
+            Tekshirish
+          </button>
+          <button id="resetQuiz" class="px-4 py-3 rounded-2xl bg-white/10 hover:bg-white/15 transition">
+            <i class="fa-solid fa-rotate-right"></i>
+          </button>
+        </div>
+
+        <div id="quizResult" class="mt-4 hidden rounded-2xl px-4 py-3 text-sm"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const token = localStorage.getItem("token");
+    const me = JSON.parse(localStorage.getItem("me") || "null");
+
+    function esc(s){ return String(s||"").replace(/[&<>"']/g,m=>({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;" }[m])); }
+    function money(n){ return Number(n||0).toLocaleString("uz-UZ"); }
+
+    function getId(){
+      const u = new URL(location.href);
+      return u.searchParams.get("id");
+    }
+
+    function ytEmbed(id){
+      if(!id) return "";
+      return "https://www.youtube.com/embed/" + encodeURIComponent(id);
+    }
+
+    async function api(url, opt={}){
+      opt.headers = Object.assign({}, opt.headers || {}, token ? { Authorization: "Bearer " + token } : {});
+      const r = await fetch(url, opt);
+      const d = await r.json().catch(()=>({ok:false}));
+      if (r.status === 401 && token) {
+        localStorage.removeItem("token");
+        localStorage.removeItem("me");
+        location.href = "/login.html";
+      }
+      return d;
+    }
+
+    let COURSE = null;
+    let ACTIVE_INDEX = 0;
+    let ANSWERS = {}; // qIndex -> selected
+
+    function renderLessons(){
+      const wrap = document.getElementById("lessons");
+      const lessons = COURSE.lessons || [];
+      document.getElementById("lessCount").textContent = lessons.length;
+
+      wrap.innerHTML = lessons.map((l, i) => {
+        const active = i === ACTIVE_INDEX ? "bg-white/10 border-white/20" : "bg-white/5 border-white/10 hover:bg-white/10";
+        const hasVideo = l.youtubeId ? "" : "opacity-60";
+        return `
+          <button data-i="${i}" class="w-full text-left px-4 py-3 rounded-2xl border ${active} transition">
+            <div class="flex items-center justify-between">
+              <div class="font-semibold ${hasVideo}">${esc(l.title || ("Lesson " + (i+1)))}</div>
+              <div class="text-xs text-white/50">${l.youtubeId ? "video" : "text"}</div>
+            </div>
+            <div class="text-xs text-white/60 mt-1 line-clamp-2">${esc((l.text || "").slice(0,120) || "Matn yo‘q")}</div>
+          </button>
+        `;
+      }).join("");
+
+      [...wrap.querySelectorAll("button[data-i]")].forEach(btn=>{
+        btn.addEventListener("click", () => {
+          ACTIVE_INDEX = Number(btn.dataset.i);
+          ANSWERS = {};
+          renderLessons();
+          renderActive();
+        });
+      });
+    }
+
+    function renderQuiz(){
+      const qWrap = document.getElementById("quiz");
+      const lesson = (COURSE.lessons || [])[ACTIVE_INDEX] || {};
+      const quiz = lesson.quiz || [];
+      if (!quiz.length){
+        qWrap.innerHTML = `<div class="text-sm text-white/60">Bu lesson uchun test mavjud emas.</div>`;
+        return;
+      }
+
+      qWrap.innerHTML = quiz.map((q, qi) => {
+        const opts = (q.options || []).map((opt, oi) => {
+          const checked = ANSWERS[qi] === oi ? "checked" : "";
+          return `
+            <label class="flex gap-2 items-start p-3 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition cursor-pointer">
+              <input type="radio" name="q${qi}" value="${oi}" ${checked} class="mt-1" />
+              <div>
+                <div class="text-sm text-white/80">${esc(opt)}</div>
+              </div>
+            </label>
+          `;
+        }).join("");
+
+        return `
+          <div class="p-4 rounded-3xl bg-white/5 border border-white/10">
+            <div class="font-semibold">${qi+1}. ${esc(q.q || "Savol")}</div>
+            <div class="mt-3 space-y-2">${opts || `<div class="text-sm text-white/60">Variantlar yo‘q</div>`}</div>
+          </div>
+        `;
+      }).join("");
+
+      qWrap.querySelectorAll("input[type=radio]").forEach(r=>{
+        r.addEventListener("change", ()=>{
+          const name = r.name; // q0
+          const qi = Number(name.replace("q",""));
+          ANSWERS[qi] = Number(r.value);
+        });
+      });
+    }
+
+    function renderActive(){
+      const lesson = (COURSE.lessons || [])[ACTIVE_INDEX] || {};
+      document.getElementById("playerTitle").textContent = lesson.title || "Lesson";
+
+      const yt = document.getElementById("yt");
+      yt.src = lesson.youtubeId ? ytEmbed(lesson.youtubeId) : "";
+
+      document.getElementById("text").textContent = lesson.text || "Matn mavjud emas.";
+      document.getElementById("quizResult").classList.add("hidden");
+
+      renderQuiz();
+    }
+
+    function setSEO(){
+      document.title = (COURSE.title || "Kurs") + " — CourseHub";
+      const desc = (COURSE.description || "").slice(0, 160) || "CourseHub kurs sahifasi";
+      document.querySelector('meta[name="description"]').setAttribute("content", desc);
+
+      const can = document.querySelector('link[rel="canonical"]');
+      if (can) can.setAttribute("href", location.href);
+
+      document.querySelector('meta[property="og:title"]').setAttribute("content", COURSE.title || "CourseHub Kurs");
+      document.querySelector('meta[property="og:description"]').setAttribute("content", desc);
+      const ogImg = document.querySelector('meta[property="og:image"]');
+      if (ogImg) ogImg.setAttribute("content", COURSE.coverImageUrl || "");
+    }
+
+    async function load(){
+      const id = getId();
+      if(!id) {
+        alert("Course ID topilmadi");
+        return location.href="/courses.html";
+      }
+      const d = await api("/api/courses/" + encodeURIComponent(id));
+      if(!d.ok){
+        alert("Kurs topilmadi");
+        return location.href="/courses.html";
+      }
+
+      COURSE = d.course;
+      setSEO();
+
+      document.getElementById("title").textContent = COURSE.title || "—";
+      document.getElementById("desc").textContent = COURSE.description || "—";
+      document.getElementById("cover").src = COURSE.coverImageUrl || "https://images.unsplash.com/photo-1526378722484-bd91ca387e72?auto=format&fit=crop&w=1400&q=60";
+
+      document.getElementById("badgeCat").textContent = `${COURSE.category} / ${COURSE.subcategory}`;
+      document.getElementById("badgeViews").textContent = `Ko‘rishlar: ${COURSE.views ?? 0}`;
+
+      const badgePaid = document.getElementById("badgePaid");
+      if(COURSE.isPaid){
+        badgePaid.classList.remove("hidden");
+        badgePaid.className = "chip px-3 py-1 rounded-full text-xs text-amber-100 border border-amber-300/20 bg-amber-500/15";
+        badgePaid.textContent = `Pullik: ${money(COURSE.price)}`;
+        document.getElementById("buyHint").classList.remove("hidden");
+      } else {
+        badgePaid.classList.remove("hidden");
+        badgePaid.className = "chip px-3 py-1 rounded-full text-xs text-emerald-100 border border-emerald-300/20 bg-emerald-500/15";
+        badgePaid.textContent = "Bepul";
+      }
+
+      const teacher = COURSE.teacher || {};
+      document.getElementById("teacherAvatar").src = teacher.avatarUrl || "https://images.unsplash.com/photo-1520975958225-45c2f4e8a9a0?auto=format&fit=crop&w=256&q=60";
+      document.getElementById("teacherLink").textContent = "@" + (teacher.username || "teacher");
+      document.getElementById("teacherLink").href = "/profile.html?u=" + encodeURIComponent(teacher.username || "");
+      document.getElementById("teacherBio").textContent = teacher.bio || "Teacher bio yo‘q.";
+
+      // buttons: follow + message (token bo‘lsa)
+      if(token && teacher.username){
+        document.getElementById("followBtn").classList.remove("hidden");
+        document.getElementById("messageBtn").classList.remove("hidden");
+      }
+
+      // buy button: only if paid and token exists
+      if(COURSE.isPaid && token){
+        document.getElementById("buyBtn").classList.remove("hidden");
+      }
+
+      renderLessons();
+      renderActive();
+    }
+
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      const data = { title: document.title, text: "Kursni ko‘ring: " + (COURSE?.title || ""), url: location.href };
+      if (navigator.share) {
+        try { await navigator.share(data); } catch {}
+      } else {
+        await navigator.clipboard.writeText(location.href);
+        alert("Link nusxa olindi.");
+      }
+    });
+
+    document.getElementById("openLessons").addEventListener("click", () => {
+      document.getElementById("top").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("copyText").addEventListener("click", async () => {
+      const t = document.getElementById("text").textContent || "";
+      await navigator.clipboard.writeText(t);
+      alert("Matn nusxa olindi.");
+    });
+
+    document.getElementById("resetQuiz").addEventListener("click", () => {
+      ANSWERS = {};
+      renderQuiz();
+      document.getElementById("quizResult").classList.add("hidden");
+    });
+
+    document.getElementById("checkQuiz").addEventListener("click", () => {
+      const lesson = (COURSE.lessons || [])[ACTIVE_INDEX] || {};
+      const quiz = lesson.quiz || [];
+      if (!quiz.length) return;
+
+      let correct = 0;
+      quiz.forEach((q, i) => {
+        const sel = ANSWERS[i];
+        if (sel === q.answerIndex) correct++;
+      });
+
+      const result = document.getElementById("quizResult");
+      result.classList.remove("hidden");
+      const total = quiz.length;
+      const ok = correct === total;
+
+      result.className = "mt-4 rounded-2xl px-4 py-3 text-sm " + (ok
+        ? "bg-emerald-500/15 border border-emerald-400/30 text-emerald-100"
+        : "bg-amber-500/15 border border-amber-300/20 text-amber-100");
+
+      result.textContent = `Natija: ${correct}/${total} (${Math.round(correct*100/total)}%)`;
+    });
+
+    document.getElementById("followBtn").addEventListener("click", async () => {
+      const teacher = COURSE.teacher || {};
+      if(!teacher.username) return;
+      const d = await api("/api/users/" + encodeURIComponent(teacher.username) + "/follow", { method: "POST" });
+      if(!d.ok) return alert("Obuna qilishda xatolik.");
+      alert(d.following ? "Obuna bo‘ldingiz." : "Obuna bekor qilindi.");
+    });
+
+    document.getElementById("messageBtn").addEventListener("click", () => {
+      const teacher = COURSE.teacher || {};
+      if(!teacher.username) return;
+      location.href = "/chat.html?u=" + encodeURIComponent(teacher.username);
+    });
+
+    document.getElementById("buyBtn").addEventListener("click", async () => {
+      if(!token) return location.href="/login.html";
+      const ok = confirm("Kursni sotib olasizmi? Balansdan yechiladi.");
+      if(!ok) return;
+
+      const d = await api("/api/courses/" + encodeURIComponent(getId()) + "/buy", { method: "POST" });
+      if(!d.ok){
+        if(d.error === "INSUFFICIENT_BALANCE"){
+          return alert("Balans yetarli emas. Profil → Add Funds orqali to‘ldiring.");
+        }
+        return alert("Sotib olishda xatolik.");
+      }
+      alert("Muvaffaqiyatli sotib olindi. Balans: " + money(d.balance));
+    });
+
+    load();
+  </script>
+</body>
+</html>

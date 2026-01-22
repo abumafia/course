@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Payment — CourseHub</title>
+  <meta name="description" content="To‘lov bo‘yicha yo‘riqnoma va admin karta." />
+  <meta name="theme-color" content="#0b1220" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { sans: ["Manrope","ui-sans-serif","system-ui"] } } } }
+  </script>
+
+  <style>
+    .bg-grid{
+      background-image:
+        radial-gradient(1200px 600px at 15% 15%, rgba(99,102,241,.22), transparent 55%),
+        radial-gradient(1000px 520px at 85% 25%, rgba(34,211,238,.16), transparent 55%),
+        linear-gradient(to bottom, #070b14, #060916);
+    }
+    .glass{
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.10);
+      backdrop-filter: blur(14px);
+    }
+  </style>
+</head>
+
+<body class="bg-grid min-h-screen text-white">
+  <header class="sticky top-0 z-50">
+    <div class="mx-auto max-w-7xl px-4">
+      <div class="mt-4 glass rounded-2xl px-4 py-3 flex items-center justify-between">
+        <a href="/profile.html" class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-white/10 grid place-items-center">
+            <i class="fa-solid fa-arrow-left"></i>
+          </div>
+          <div class="leading-tight">
+            <div class="font-extrabold tracking-tight">Payment</div>
+            <div class="text-xs text-white/60">Skrenshot + admin tasdiq</div>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-2 text-sm">
+          <a href="/home.html" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition">
+            <i class="fa-solid fa-house mr-2"></i>Home
+          </a>
+          <a href="/apply.html" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition">
+            <i class="fa-solid fa-chalkboard-user mr-2"></i>Apply
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button id="copyCard" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition text-sm">
+            <i class="fa-solid fa-copy mr-2"></i>Kartani nusxa
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-8">
+    <section class="glass rounded-3xl p-6 md:p-10">
+      <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+        <div>
+          <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">To‘lov yo‘riqnomasi</h1>
+          <p class="text-white/60 mt-2 text-sm">
+            Bu sahifa: teacher apply va balans to‘ldirish uchun umumiy yo‘riqnoma. To‘lov skrenshotini yuklab, so‘rov yuborasiz.
+          </p>
+        </div>
+        <div class="text-xs text-white/50">
+          Tasdiqlash: <span class="text-white/80 font-semibold">admin panel</span> orqali
+        </div>
+      </div>
+
+      <div class="mt-6 grid lg:grid-cols-3 gap-4">
+        <div class="glass rounded-3xl p-6 lg:col-span-1">
+          <div class="text-xs text-white/60">Admin karta</div>
+          <div id="card" class="mt-2 text-2xl font-extrabold tracking-tight">—</div>
+          <div class="mt-3 text-xs text-white/60">
+            Karta raqamini profilga qo‘yib “Add Funds” yoki apply.html orqali skrenshot bilan yuborasiz.
+          </div>
+          <div class="mt-5 rounded-2xl border border-white/10 bg-white/5 p-4 text-xs text-white/60">
+            Muhim: izoh (comment) bo‘lsa, username yozib qo‘ying.
+          </div>
+        </div>
+
+        <div class="glass rounded-3xl p-6 lg:col-span-2">
+          <div class="font-semibold">Qadamlar</div>
+          <div class="mt-4 grid md:grid-cols-2 gap-3 text-sm text-white/70">
+            <div class="rounded-3xl border border-white/10 bg-white/5 p-4">
+              <div class="font-semibold text-white">1) To‘lov qiling</div>
+              <div class="text-white/60 mt-1">Admin karta raqamiga kerakli miqdorni o‘tkazing.</div>
+            </div>
+            <div class="rounded-3xl border border-white/10 bg-white/5 p-4">
+              <div class="font-semibold text-white">2) Skrenshot oling</div>
+              <div class="text-white/60 mt-1">To‘lov chekini yoki ilova tasdig‘ini rasmga oling.</div>
+            </div>
+            <div class="rounded-3xl border border-white/10 bg-white/5 p-4">
+              <div class="font-semibold text-white">3) Upload qiling</div>
+              <div class="text-white/60 mt-1">Skrenshot Cloudinary’ga yuklanadi va proof URL olinadi.</div>
+            </div>
+            <div class="rounded-3xl border border-white/10 bg-white/5 p-4">
+              <div class="font-semibold text-white">4) So‘rov yuboring</div>
+              <div class="text-white/60 mt-1">Apply yoki Profile → Add Funds orqali request yuboring.</div>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-col sm:flex-row gap-2">
+            <a href="/apply.html" class="px-5 py-3 rounded-2xl bg-indigo-500/90 hover:bg-indigo-500 transition font-semibold text-center">
+              Teacher apply
+            </a>
+            <a href="/profile.html" class="px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/15 transition font-semibold text-center">
+              Profil (Add Funds)
+            </a>
+            <a href="/admin.html" class="px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/15 transition font-semibold text-center">
+              Admin panel
+            </a>
+          </div>
+
+          <div id="note" class="mt-5 hidden rounded-2xl px-4 py-3 text-sm"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    async function load(){
+      const d = await fetch("/api/health").then(r=>r.json()).catch(()=>null);
+      if(d && d.ok){
+        document.getElementById("card").textContent = d.adminCard || "ADMIN_CARD_NOT_SET";
+      }
+    }
+
+    function show(type, text){
+      const n = document.getElementById("note");
+      n.classList.remove("hidden");
+      n.className = "mt-5 rounded-2xl px-4 py-3 text-sm " + (type==="ok"
+        ? "bg-emerald-500/15 border border-emerald-400/30 text-emerald-100"
+        : "bg-rose-500/15 border border-rose-400/30 text-rose-100");
+      n.textContent = text;
+    }
+
+    document.getElementById("copyCard").addEventListener("click", async () => {
+      const card = document.getElementById("card").textContent.trim();
+      try{
+        await navigator.clipboard.writeText(card);
+        show("ok","Karta nusxa olindi.");
+      } catch(e){
+        show("err","Nusxa olishda xatolik.");
+      }
+    });
+
+    load();
+  </script>
+</body>
+</html>

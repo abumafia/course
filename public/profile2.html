@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Profil — CourseHub</title>
+  <meta name="description" content="CourseHub profil sahifasi: balans, obunalar, avatar, add funds." />
+  <meta name="theme-color" content="#0b1220" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css"/>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ["Manrope","ui-sans-serif","system-ui"] },
+          keyframes: {
+            floaty: { "0%,100%": { transform:"translateY(0px)" }, "50%": { transform:"translateY(-10px)" } },
+            shimmer: { "0%": { backgroundPosition:"0% 50%" }, "100%": { backgroundPosition:"100% 50%" } }
+          },
+          animation: {
+            floaty: "floaty 6s ease-in-out infinite",
+            shimmer: "shimmer 6s linear infinite"
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root{
+      --bg0:#070b14; --bg1:#060916;
+      --card:rgba(255,255,255,.06);
+      --stroke:rgba(255,255,255,.10);
+      --text:rgba(255,255,255,.92);
+      --muted:rgba(255,255,255,.60);
+      --shadow: 0 20px 60px rgba(0,0,0,.55);
+    }
+    [data-theme="light"]{
+      --bg0:#f3f6ff; --bg1:#eef2ff;
+      --card:rgba(255,255,255,.70);
+      --stroke:rgba(15,23,42,.12);
+      --text:rgba(15,23,42,.92);
+      --muted:rgba(15,23,42,.62);
+      --shadow: 0 20px 60px rgba(15,23,42,.18);
+    }
+    body{
+      font-family: Manrope, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 650px at 15% 10%, rgba(99,102,241,.26), transparent 55%),
+        radial-gradient(1000px 520px at 85% 25%, rgba(34,211,238,.20), transparent 55%),
+        linear-gradient(to bottom, var(--bg0), var(--bg1));
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .glass{
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+    }
+    .chip{
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+    .focus-sheen:focus{
+      outline:none !important;
+      box-shadow:
+        0 0 0 1px rgba(99,102,241,.55),
+        0 0 0 6px rgba(99,102,241,.16);
+      border-color: rgba(99,102,241,.55) !important;
+    }
+    .glowline{
+      background: linear-gradient(90deg, rgba(99,102,241,.0), rgba(99,102,241,.55), rgba(34,211,238,.55), rgba(99,102,241,.0));
+      background-size: 200% 200%;
+    }
+    .ring-soft{
+      box-shadow: 0 0 0 1px rgba(255,255,255,.08) inset, 0 0 0 1px rgba(0,0,0,.12);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Blobs -->
+  <div aria-hidden="true" class="fixed inset-0 pointer-events-none">
+    <div class="absolute -top-24 -left-28 w-[420px] h-[420px] rounded-full blur-3xl opacity-55 animate-floaty"
+         style="background: radial-gradient(circle at 30% 30%, rgba(99,102,241,.62), transparent 60%);"></div>
+    <div class="absolute top-28 -right-24 w-[520px] h-[520px] rounded-full blur-3xl opacity-45 animate-floaty"
+         style="animation-delay:-2.2s;background: radial-gradient(circle at 40% 40%, rgba(34,211,238,.55), transparent 62%);"></div>
+  </div>
+
+  <header class="sticky top-0 z-50">
+    <div class="mx-auto max-w-7xl px-4">
+      <div class="mt-4 glass rounded-2xl px-4 py-3 flex items-center justify-between" data-aos="fade-down" data-aos-duration="650">
+        <a href="/home.html" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-white/10 grid place-items-center ring-soft transition group-hover:scale-[1.03]">
+            <i class="fa-solid fa-user"></i>
+          </div>
+          <div class="leading-tight">
+            <div class="font-extrabold tracking-tight">CourseHub</div>
+            <div class="text-xs" style="color:var(--muted)">Profil</div>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-2 text-sm">
+          <a href="/courses.html" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition ring-soft">
+            <i class="fa-solid fa-book-open mr-2"></i>Kurslar
+          </a>
+          <a href="/messages.html" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition ring-soft">
+            <i class="fa-solid fa-comments mr-2"></i>Messages
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button id="themeBtn" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition text-sm ring-soft">
+            <i class="fa-solid fa-moon mr-2"></i>Theme
+          </button>
+          <button id="logoutBtn" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition text-sm ring-soft">
+            <i class="fa-solid fa-right-from-bracket mr-2"></i>Chiqish
+          </button>
+        </div>
+      </div>
+      <div class="mt-4 h-[1px] glowline animate-shimmer opacity-70"></div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-8">
+    <section class="glass rounded-3xl p-6 md:p-8" data-aos="fade-up" data-aos-duration="700">
+      <div class="flex flex-col md:flex-row gap-5 md:items-start md:justify-between">
+        <div class="flex items-start gap-4">
+          <div class="w-20 h-20 rounded-3xl bg-white/10 overflow-hidden border border-white/10 ring-soft">
+            <img id="avatar" class="w-full h-full object-cover" alt="">
+          </div>
+
+          <div class="leading-tight">
+            <div class="flex flex-wrap items-center gap-2">
+              <div id="name" class="text-2xl font-extrabold">—</div>
+              <span id="roleChip" class="chip px-3 py-1 rounded-full text-xs">—</span>
+              <span id="subsChip" class="hidden chip px-3 py-1 rounded-full text-xs">—</span>
+            </div>
+            <div id="username" class="mt-1" style="color:var(--muted)">@—</div>
+            <div id="bio" class="text-sm mt-3 whitespace-pre-wrap" style="color:var(--muted)">—</div>
+
+            <div class="mt-4 flex flex-wrap gap-2">
+              <button id="followBtn" class="hidden px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition text-sm ring-soft">
+                <i class="fa-solid fa-star mr-2"></i>Obuna bo‘lish
+              </button>
+              <button id="messageBtn" class="hidden px-4 py-2 rounded-xl bg-indigo-500/90 hover:bg-indigo-500 transition text-sm font-semibold ring-soft">
+                <i class="fa-solid fa-paper-plane mr-2"></i>Xabar yozish
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="w-full md:w-96 grid gap-3">
+          <div class="glass rounded-3xl p-5" data-aos="zoom-in" data-aos-delay="80">
+            <div class="text-xs" style="color:var(--muted)">Balans</div>
+            <div id="balance" class="text-3xl font-extrabold mt-1">—</div>
+            <div class="text-xs mt-2" style="color:var(--muted)">Pullik kurslar balansdan yechiladi.</div>
+          </div>
+
+          <div id="ownerOnly" class="grid gap-3">
+            <div class="glass rounded-3xl p-5" data-aos="fade-up" data-aos-delay="120">
+              <div class="font-semibold">Avatar yangilash</div>
+              <div class="text-xs mt-1" style="color:var(--muted)">Rasm Cloudinary’ga yuklanadi.</div>
+              <div class="mt-3 flex items-center gap-2">
+                <input id="avatarFile" type="file" accept="image/*" class="block w-full text-sm file:mr-3 file:px-3 file:py-2 file:rounded-xl file:border-0 file:bg-white/10 file:text-white hover:file:bg-white/15">
+                <button id="uploadAvatar" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition text-sm ring-soft">
+                  Yuklash
+                </button>
+              </div>
+            </div>
+
+            <div class="glass rounded-3xl p-5" data-aos="fade-up" data-aos-delay="160">
+              <div class="font-semibold">Add Funds (balans to‘ldirish)</div>
+              <div class="text-xs mt-1" style="color:var(--muted)">
+                payment.html orqali admin kartasiga to‘lov qiling, skrenshot yuklang va request yuboring.
+              </div>
+
+              <div class="mt-3 grid gap-2">
+                <input id="fundAmount" type="number" min="1"
+                  class="px-4 py-3 rounded-2xl bg-white/5 border border-white/10 focus-sheen"
+                  placeholder="Miqdor (masalan: 50000)" />
+
+                <div class="flex gap-2">
+                  <a href="/payment.html" class="w-full text-center px-4 py-3 rounded-2xl bg-indigo-500/90 hover:bg-indigo-500 transition font-semibold ring-soft">
+                    <i class="fa-solid fa-credit-card mr-2"></i>payment.html
+                  </a>
+                </div>
+
+                <div class="mt-2">
+                  <label class="text-xs" style="color:var(--muted)">To‘lov skrenshoti</label>
+                  <div class="mt-2 flex items-center gap-2">
+                    <input id="fundFile" type="file" accept="image/*" class="block w-full text-sm file:mr-3 file:px-3 file:py-2 file:rounded-xl file:border-0 file:bg-white/10 file:text-white hover:file:bg-white/15">
+                    <button id="sendFundReq" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition text-sm ring-soft">
+                      <i class="fa-solid fa-cloud-arrow-up mr-2"></i>Yuborish
+                    </button>
+                  </div>
+                </div>
+
+                <div id="fundMsg" class="hidden rounded-2xl px-4 py-3 text-sm"></div>
+              </div>
+            </div>
+
+            <div id="roleActions" class="glass rounded-3xl p-5" data-aos="fade-up" data-aos-delay="200">
+              <div class="font-semibold">Role action</div>
+              <div class="text-xs mt-1" style="color:var(--muted)">Rolga qarab panel ochiladi.</div>
+              <div class="mt-3 flex gap-2">
+                <a id="panelLink" href="/apply.html" class="w-full text-center px-4 py-3 rounded-2xl bg-white/10 hover:bg-white/15 transition font-semibold ring-soft">
+                  Apply (Teacher)
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ once:true, offset: 10 });
+
+    // Theme
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem("theme") || "dark";
+    root.setAttribute("data-theme", savedTheme);
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const next = root.getAttribute("data-theme")==="dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+    });
+
+    const token = localStorage.getItem("token");
+    if (!token) location.href = "/login.html";
+
+    function esc(s){ return String(s||"").replace(/[&<>"']/g,m=>({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;" }[m])); }
+    function money(n){ return Number(n||0).toLocaleString("uz-UZ"); }
+
+    function showBox(id, type, text){
+      const el = document.getElementById(id);
+      el.classList.remove("hidden");
+      el.className = "rounded-2xl px-4 py-3 text-sm " + (type==="ok"
+        ? "bg-emerald-500/15 border border-emerald-400/30 text-emerald-100"
+        : "bg-rose-500/15 border border-rose-400/30 text-rose-100");
+      el.textContent = text;
+    }
+
+    async function api(url, opt={}){
+      opt.headers = Object.assign({}, opt.headers || {}, { Authorization: "Bearer " + token });
+      const r = await fetch(url, opt);
+      const d = await r.json().catch(()=>({ok:false}));
+      if (r.status === 401) {
+        localStorage.removeItem("token");
+        localStorage.removeItem("me");
+        location.href = "/login.html";
+      }
+      return d;
+    }
+
+    async function uploadImage(file){
+      const fd = new FormData();
+      fd.append("file", file);
+      const r = await fetch("/api/upload", {
+        method: "POST",
+        headers: { Authorization: "Bearer " + token },
+        body: fd
+      });
+      const d = await r.json().catch(()=>({ok:false}));
+      if (!d.ok) throw new Error(d.error || "UPLOAD_FAILED");
+      return d.url;
+    }
+
+    function getViewingUsername(){
+      const u = new URL(location.href);
+      return u.searchParams.get("u"); // boshqa profilga kirish
+    }
+
+    async function load(){
+      const viewing = getViewingUsername();
+      const myMe = await api("/api/auth/me");
+      if(!myMe.ok) return;
+      localStorage.setItem("me", JSON.stringify(myMe.user));
+
+      const isOwner = !viewing || (viewing.toLowerCase() === myMe.user.username.toLowerCase());
+
+      let profile = null;
+      if (isOwner) {
+        profile = {
+          ...myMe.user,
+          subscribersCount: myMe.user.role === "teacher" ? myMe.user.subscribersCount : 0
+        };
+      } else {
+        const d = await fetch("/api/users/" + encodeURIComponent(viewing)).then(r=>r.json()).catch(()=>({ok:false}));
+        if(!d.ok){
+          alert("Profil topilmadi");
+          return location.href="/home.html";
+        }
+        profile = d.profile;
+      }
+
+      document.getElementById("avatar").src = profile.avatarUrl || "https://images.unsplash.com/photo-1520975958225-45c2f4e8a9a0?auto=format&fit=crop&w=256&q=60";
+      document.getElementById("name").textContent = profile.name || "—";
+      document.getElementById("username").textContent = "@" + (profile.username || "—");
+      document.getElementById("bio").textContent = profile.bio || "Bio yo‘q.";
+
+      const roleChip = document.getElementById("roleChip");
+      roleChip.textContent = (profile.role || "user").toUpperCase();
+
+      if (profile.role === "teacher") {
+        const s = document.getElementById("subsChip");
+        s.classList.remove("hidden");
+        s.textContent = "Obunachilar: " + (profile.subscribersCount ?? 0);
+      }
+
+      document.getElementById("balance").textContent = isOwner ? money(myMe.user.balance) : "—";
+      document.getElementById("ownerOnly").style.display = isOwner ? "grid" : "none";
+
+      const followBtn = document.getElementById("followBtn");
+      const messageBtn = document.getElementById("messageBtn");
+
+      if (!isOwner && profile.role === "teacher") {
+        followBtn.classList.remove("hidden");
+        messageBtn.classList.remove("hidden");
+
+        followBtn.addEventListener("click", async () => {
+          const d = await api("/api/users/" + encodeURIComponent(profile.username) + "/follow", { method: "POST" });
+          if(!d.ok) return alert("Obuna qilishda xatolik.");
+          alert(d.following ? "Obuna bo‘ldingiz." : "Obuna bekor qilindi.");
+        });
+
+        messageBtn.addEventListener("click", () => {
+          location.href = "/chat.html?u=" + encodeURIComponent(profile.username);
+        });
+      }
+
+      if (isOwner) {
+        const panelLink = document.getElementById("panelLink");
+        if (myMe.user.role === "teacher") { panelLink.href = "/teacher.html"; panelLink.textContent = "Teacher Panel"; }
+        else if (myMe.user.role === "admin") { panelLink.href = "/admin.html"; panelLink.textContent = "Admin Panel"; }
+        else { panelLink.href = "/apply.html"; panelLink.textContent = "Apply (Teacher)"; }
+      }
+    }
+
+    document.getElementById("uploadAvatar").addEventListener("click", async () => {
+      try{
+        const f = document.getElementById("avatarFile").files[0];
+        if(!f) return alert("Rasm tanlang.");
+        const url = await uploadImage(f);
+
+        const me = JSON.parse(localStorage.getItem("me") || "null");
+        if (me) { me.avatarUrl = url; localStorage.setItem("me", JSON.stringify(me)); }
+        document.getElementById("avatar").src = url;
+
+        showBox("fundMsg", "ok", "Avatar yuklandi (demo).");
+        setTimeout(()=>document.getElementById("fundMsg").classList.add("hidden"), 1400);
+      } catch(e){
+        alert("Upload xatolik: " + e.message);
+      }
+    });
+
+    document.getElementById("sendFundReq").addEventListener("click", async () => {
+      try{
+        const amount = Number(document.getElementById("fundAmount").value || 0);
+        const f = document.getElementById("fundFile").files[0];
+        if (!amount || amount < 1) return showBox("fundMsg", "err", "Miqdorni to‘g‘ri kiriting.");
+        if (!f) return showBox("fundMsg", "err", "Skrenshot fayl tanlang.");
+
+        showBox("fundMsg", "ok", "Yuklanmoqda...");
+
+        const proofUrl = await uploadImage(f);
+        const d = await api("/api/funds/request", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+          body: JSON.stringify({ amount, proofUrl })
+        });
+
+        if(!d.ok) return showBox("fundMsg", "err", "Request yuborilmadi: " + (d.error || "UNKNOWN"));
+        showBox("fundMsg", "ok", "So‘rov yuborildi. Admin tasdiqlasa balans oshadi.");
+      } catch(e){
+        showBox("fundMsg", "err", "Xatolik: " + e.message);
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem("token");
+      localStorage.removeItem("me");
+      location.href = "/";
+    });
+
+    load();
+  </script>
+</body>
+</html>

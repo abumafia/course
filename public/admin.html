@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Panel — CourseHub</title>
+  <meta name="description" content="Admin panel: users, courses, payments, teacher apply." />
+  <meta name="theme-color" content="#0b1220" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { sans: ["Manrope","ui-sans-serif","system-ui"] } } } }
+  </script>
+
+  <style>
+    .bg-grid{
+      background-image:
+        radial-gradient(1200px 600px at 15% 15%, rgba(99,102,241,.22), transparent 55%),
+        radial-gradient(1000px 520px at 85% 25%, rgba(34,211,238,.16), transparent 55%),
+        linear-gradient(to bottom, #070b14, #060916);
+    }
+    .glass{
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.10);
+      backdrop-filter: blur(14px);
+    }
+    .tabActive { background: rgba(255,255,255,.12); }
+  </style>
+</head>
+
+<body class="bg-grid min-h-screen text-white">
+  <header class="sticky top-0 z-50">
+    <div class="mx-auto max-w-7xl px-4">
+      <div class="mt-4 glass rounded-2xl px-4 py-3 flex items-center justify-between">
+        <a href="/home.html" class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-white/10 grid place-items-center">
+            <i class="fa-solid fa-user-gear"></i>
+          </div>
+          <div class="leading-tight">
+            <div class="font-extrabold tracking-tight">Admin Panel</div>
+            <div id="me" class="text-xs text-white/60">—</div>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-2 text-sm">
+          <a href="/courses.html" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition">
+            <i class="fa-solid fa-book-open mr-2"></i>Kurslar
+          </a>
+          <a href="/messages.html" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition">
+            <i class="fa-solid fa-comments mr-2"></i>Messages
+          </a>
+          <a href="/profile.html" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition">
+            <i class="fa-solid fa-user mr-2"></i>Profil
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button id="refresh" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition text-sm">
+            <i class="fa-solid fa-rotate-right mr-2"></i>Yangilash
+          </button>
+          <button id="logout" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition text-sm">Chiqish</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-8 space-y-6">
+    <!-- Overview -->
+    <section class="grid lg:grid-cols-4 gap-4">
+      <div class="glass rounded-3xl p-6">
+        <div class="text-xs text-white/60">Users</div>
+        <div id="ovUsers" class="text-3xl font-extrabold mt-1">—</div>
+      </div>
+      <div class="glass rounded-3xl p-6">
+        <div class="text-xs text-white/60">Courses</div>
+        <div id="ovCourses" class="text-3xl font-extrabold mt-1">—</div>
+      </div>
+      <div class="glass rounded-3xl p-6">
+        <div class="text-xs text-white/60">Pending teacher apply</div>
+        <div id="ovApplies" class="text-3xl font-extrabold mt-1">—</div>
+      </div>
+      <div class="glass rounded-3xl p-6">
+        <div class="text-xs text-white/60">Pending funds</div>
+        <div id="ovFunds" class="text-3xl font-extrabold mt-1">—</div>
+      </div>
+    </section>
+
+    <!-- Tabs -->
+    <section class="glass rounded-3xl p-4 md:p-6">
+      <div class="flex flex-wrap gap-2">
+        <button data-tab="applies" class="tab px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition text-sm tabActive">
+          <i class="fa-solid fa-chalkboard-user mr-2"></i>Teacher applies
+        </button>
+        <button data-tab="funds" class="tab px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition text-sm">
+          <i class="fa-solid fa-wallet mr-2"></i>Funds
+        </button>
+        <button data-tab="users" class="tab px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition text-sm">
+          <i class="fa-solid fa-users mr-2"></i>Users
+        </button>
+        <button data-tab="courses" class="tab px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition text-sm">
+          <i class="fa-solid fa-book mr-2"></i>Courses
+        </button>
+      </div>
+
+      <div id="panelApplies" class="mt-5"></div>
+      <div id="panelFunds" class="mt-5 hidden"></div>
+      <div id="panelUsers" class="mt-5 hidden"></div>
+      <div id="panelCourses" class="mt-5 hidden"></div>
+    </section>
+  </main>
+
+  <script>
+    const token = localStorage.getItem("token");
+    if(!token) location.href="/login.html";
+
+    function esc(s){ return String(s||"").replace(/[&<>"']/g,m=>({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;" }[m])); }
+    function money(n){ return Number(n||0).toLocaleString("uz-UZ"); }
+
+    async function api(url, opt={}){
+      opt.headers = Object.assign({}, opt.headers || {}, { Authorization: "Bearer " + token });
+      const r = await fetch(url, opt);
+      const d = await r.json().catch(()=>({ok:false}));
+      if (r.status === 401) {
+        localStorage.removeItem("token");
+        localStorage.removeItem("me");
+        location.href="/login.html";
+      }
+      return d;
+    }
+
+    async function guard(){
+      const me = await api("/api/auth/me");
+      if(!me.ok) return;
+      document.getElementById("me").textContent = "@" + me.user.username + " • role: " + me.user.role;
+      if(me.user.role !== "admin"){
+        alert("Admin panel faqat admin uchun.");
+        location.href="/home.html";
+      }
+      localStorage.setItem("me", JSON.stringify(me.user));
+    }
+
+    function setTab(tab){
+      document.querySelectorAll(".tab").forEach(b=>{
+        b.classList.remove("tabActive");
+        if (b.dataset.tab === tab) b.classList.add("tabActive");
+      });
+      document.getElementById("panelApplies").classList.toggle("hidden", tab!=="applies");
+      document.getElementById("panelFunds").classList.toggle("hidden", tab!=="funds");
+      document.getElementById("panelUsers").classList.toggle("hidden", tab!=="users");
+      document.getElementById("panelCourses").classList.toggle("hidden", tab!=="courses");
+    }
+
+    document.querySelectorAll(".tab").forEach(b=>{
+      b.addEventListener("click", ()=> setTab(b.dataset.tab));
+    });
+
+    function applyRow(a){
+      return `
+        <div class="glass rounded-3xl p-5">
+          <div class="flex items-start justify-between gap-4">
+            <div class="min-w-0">
+              <div class="font-extrabold">${esc(a.fullName)} <span class="text-white/60 text-sm">(@${esc(a.username)})</span></div>
+              <div class="text-sm text-white/60 mt-1">Fan: ${esc(a.subject)} • Sert: ${esc(a.degreeOrCert)}</div>
+              <div class="text-sm text-white/70 mt-2 whitespace-pre-wrap">${esc(a.bio || "—")}</div>
+              <div class="text-xs text-white/50 mt-2">To‘lov: ${money(a.paymentAmount)} • Status: ${esc(a.status)}</div>
+              <div class="mt-3">
+                <a class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition text-sm inline-block"
+                  target="_blank" rel="noreferrer" href="${esc(a.paymentProofUrl)}">
+                  Proof ochish <i class="fa-solid fa-arrow-up-right-from-square ml-2"></i>
+                </a>
+              </div>
+            </div>
+            <div class="flex flex-col gap-2">
+              <button data-approve="${a._id}" class="px-4 py-2 rounded-xl bg-emerald-500/90 hover:bg-emerald-500 transition text-sm font-semibold">
+                Approve
+              </button>
+              <button data-reject="${a._id}" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition text-sm">
+                Reject
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function fundRow(f){
+      return `
+        <div class="glass rounded-3xl p-5">
+          <div class="flex items-start justify-between gap-4">
+            <div class="min-w-0">
+              <div class="font-extrabold">@${esc(f.user?.username || "—")}</div>
+              <div class="text-sm text-white/60 mt-1">Miqdor: ${money(f.amount)} • Status: ${esc(f.status)}</div>
+              <div class="mt-3">
+                <a class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition text-sm inline-block"
+                  target="_blank" rel="noreferrer" href="${esc(f.proofUrl)}">
+                  Proof ochish <i class="fa-solid fa-arrow-up-right-from-square ml-2"></i>
+                </a>
+              </div>
+            </div>
+            <div class="flex flex-col gap-2">
+              <button data-fund-approve="${f._id}" class="px-4 py-2 rounded-xl bg-emerald-500/90 hover:bg-emerald-500 transition text-sm font-semibold">
+                Approve
+              </button>
+              <button data-fund-reject="${f._id}" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition text-sm">
+                Reject
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function userRow(u){
+      return `
+        <div class="glass rounded-3xl p-4">
+          <div class="flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="font-semibold">@${esc(u.username)} <span class="text-white/60 text-sm">(${esc(u.role)})</span></div>
+              <div class="text-xs text-white/50">Balance: ${money(u.balance)} • Subs: ${u.subscribersCount ?? 0}</div>
+            </div>
+            <div class="flex gap-2">
+              <a href="/profile.html?u=${encodeURIComponent(u.username)}" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition text-xs">Profil</a>
+              <button data-user-del="${u._id}" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition text-xs">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function courseRow(c){
+      const badge = c.isPaid
+        ? `<span class="px-2 py-1 rounded-lg bg-amber-500/15 border border-amber-300/20 text-amber-100 text-xs">Pullik: ${money(c.price)}</span>`
+        : `<span class="px-2 py-1 rounded-lg bg-emerald-500/15 border border-emerald-300/20 text-emerald-100 text-xs">Bepul</span>`;
+
+      return `
+        <div class="glass rounded-3xl p-4">
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="font-extrabold">${esc(c.title)}</div>
+              <div class="text-sm text-white/60 mt-1">${esc(c.category)} / ${esc(c.subcategory)} • Views: ${c.views ?? 0}</div>
+              <div class="mt-2 flex items-center gap-2">
+                ${badge}
+                <span class="text-xs text-white/50">Teacher: @${esc(c.teacher?.username || "—")}</span>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <a href="/course.html?id=${c._id}" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition text-xs">Ko‘rish</a>
+              <button data-course-del="${c._id}" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition text-xs">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function loadOverview(){
+      const d = await api("/api/admin/overview");
+      if(!d.ok) return;
+      document.getElementById("ovUsers").textContent = d.overview.users;
+      document.getElementById("ovCourses").textContent = d.overview.courses;
+      document.getElementById("ovApplies").textContent = d.overview.pendingApplies;
+      document.getElementById("ovFunds").textContent = d.overview.pendingFunds;
+    }
+
+    async function loadApplies(){
+      const d = await api("/api/admin/teacher-applications");
+      const p = document.getElementById("panelApplies");
+      if(!d.ok) { p.innerHTML = `<div class="text-white/70">Yuklanmadi.</div>`; return; }
+
+      const list = d.applications || [];
+      if(!list.length) { p.innerHTML = `<div class="text-white/70">Pending ariza yo‘q.</div>`; return; }
+
+      p.innerHTML = `<div class="grid gap-3">${list.map(applyRow).join("")}</div>`;
+
+      p.querySelectorAll("button[data-approve]").forEach(b=>{
+        b.addEventListener("click", async ()=>{
+          const id = b.dataset.approve;
+          const r = await api(`/api/admin/teacher-applications/${encodeURIComponent(id)}/approve`, { method:"POST" });
+          if(!r.ok) return alert("Approve xato: " + (r.error || "UNKNOWN"));
+          await refreshAll();
+        });
+      });
+      p.querySelectorAll("button[data-reject]").forEach(b=>{
+        b.addEventListener("click", async ()=>{
+          const id = b.dataset.reject;
+          const r = await api(`/api/admin/teacher-applications/${encodeURIComponent(id)}/reject`, { method:"POST" });
+          if(!r.ok) return alert("Reject xato: " + (r.error || "UNKNOWN"));
+          await refreshAll();
+        });
+      });
+    }
+
+    async function loadFunds(){
+      const d = await api("/api/admin/funds");
+      const p = document.getElementById("panelFunds");
+      if(!d.ok) { p.innerHTML = `<div class="text-white/70">Yuklanmadi.</div>`; return; }
+
+      const list = d.requests || [];
+      if(!list.length) { p.innerHTML = `<div class="text-white/70">Pending funds yo‘q.</div>`; return; }
+
+      p.innerHTML = `<div class="grid gap-3">${list.map(fundRow).join("")}</div>`;
+
+      p.querySelectorAll("button[data-fund-approve]").forEach(b=>{
+        b.addEventListener("click", async ()=>{
+          const id = b.dataset.fundApprove;
+          const r = await api(`/api/admin/funds/${encodeURIComponent(id)}/approve`, { method:"POST" });
+          if(!r.ok) return alert("Approve xato: " + (r.error || "UNKNOWN"));
+          await refreshAll();
+        });
+      });
+      p.querySelectorAll("button[data-fund-reject]").forEach(b=>{
+        b.addEventListener("click", async ()=>{
+          const id = b.dataset.fundReject;
+          const r = await api(`/api/admin/funds/${encodeURIComponent(id)}/reject`, { method:"POST" });
+          if(!r.ok) return alert("Reject xato: " + (r.error || "UNKNOWN"));
+          await refreshAll();
+        });
+      });
+    }
+
+    async function loadUsers(){
+      const d = await api("/api/admin/users");
+      const p = document.getElementById("panelUsers");
+      if(!d.ok) { p.innerHTML = `<div class="text-white/70">Yuklanmadi.</div>`; return; }
+
+      const list = d.users || [];
+      if(!list.length) { p.innerHTML = `<div class="text-white/70">User yo‘q.</div>`; return; }
+
+      p.innerHTML = `<div class="grid gap-2">${list.map(userRow).join("")}</div>`;
+      p.querySelectorAll("button[data-user-del]").forEach(b=>{
+        b.addEventListener("click", async ()=>{
+          const id = b.dataset.userDel;
+          if(!confirm("Userni o‘chirasizmi?")) return;
+          const r = await api(`/api/admin/users/${encodeURIComponent(id)}`, { method:"DELETE" });
+          if(!r.ok) return alert("O‘chmadi: " + (r.error || "UNKNOWN"));
+          await refreshAll();
+        });
+      });
+    }
+
+    async function loadCourses(){
+      const d = await api("/api/admin/courses");
+      const p = document.getElementById("panelCourses");
+      if(!d.ok) { p.innerHTML = `<div class="text-white/70">Yuklanmadi.</div>`; return; }
+
+      const list = d.courses || [];
+      if(!list.length) { p.innerHTML = `<div class="text-white/70">Kurs yo‘q.</div>`; return; }
+
+      p.innerHTML = `<div class="grid gap-2">${list.map(courseRow).join("")}</div>`;
+      p.querySelectorAll("button[data-course-del]").forEach(b=>{
+        b.addEventListener("click", async ()=>{
+          const id = b.dataset.courseDel;
+          if(!confirm("Kursni o‘chirasizmi?")) return;
+          const r = await api(`/api/admin/courses/${encodeURIComponent(id)}`, { method:"DELETE" });
+          if(!r.ok) return alert("O‘chmadi: " + (r.error || "UNKNOWN"));
+          await refreshAll();
+        });
+      });
+    }
+
+    async function refreshAll(){
+      await loadOverview();
+      await loadApplies();
+      await loadFunds();
+      await loadUsers();
+      await loadCourses();
+    }
+
+    document.getElementById("refresh").addEventListener("click", refreshAll);
+
+    document.getElementById("logout").addEventListener("click", ()=>{
+      localStorage.removeItem("token");
+      localStorage.removeItem("me");
+      location.href = "/";
+    });
+
+    guard().then(()=>{
+      refreshAll();
+      setTab("applies");
+    });
+  </script>
+</body>
+</html>

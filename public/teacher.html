@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Teacher Panel — CourseHub</title>
+  <meta name="description" content="Teacher panel: kurs joylash, analitika, boshqaruv." />
+  <meta name="theme-color" content="#0b1220" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { sans: ["Manrope","ui-sans-serif","system-ui"] } } } }
+  </script>
+
+  <style>
+    .bg-grid{
+      background-image:
+        radial-gradient(1200px 600px at 15% 15%, rgba(99,102,241,.22), transparent 55%),
+        radial-gradient(1000px 520px at 85% 25%, rgba(34,211,238,.16), transparent 55%),
+        linear-gradient(to bottom, #070b14, #060916);
+    }
+    .glass{
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.10);
+      backdrop-filter: blur(14px);
+    }
+    .chip{
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.10);
+    }
+    textarea { resize: vertical; }
+  </style>
+</head>
+
+<body class="bg-grid min-h-screen text-white">
+  <header class="sticky top-0 z-50">
+    <div class="mx-auto max-w-7xl px-4">
+      <div class="mt-4 glass rounded-2xl px-4 py-3 flex items-center justify-between">
+        <a href="/home.html" class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-white/10 grid place-items-center">
+            <i class="fa-solid fa-chalkboard-user"></i>
+          </div>
+          <div class="leading-tight">
+            <div class="font-extrabold tracking-tight">Teacher Panel</div>
+            <div id="me" class="text-xs text-white/60">—</div>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-2 text-sm">
+          <a href="/courses.html" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition">
+            <i class="fa-solid fa-book-open mr-2"></i>Kurslar
+          </a>
+          <a href="/messages.html" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition">
+            <i class="fa-solid fa-comments mr-2"></i>Messages
+          </a>
+          <a href="/profile.html" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition">
+            <i class="fa-solid fa-user mr-2"></i>Profil
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button id="logout" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition text-sm">Chiqish</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-8 space-y-6">
+    <!-- Analytics -->
+    <section class="grid lg:grid-cols-3 gap-4">
+      <div class="glass rounded-3xl p-6">
+        <div class="text-xs text-white/60">Mening kurslarim</div>
+        <div id="statCourses" class="text-3xl font-extrabold mt-1">—</div>
+      </div>
+      <div class="glass rounded-3xl p-6">
+        <div class="text-xs text-white/60">Ko‘rishlar (total)</div>
+        <div id="statViews" class="text-3xl font-extrabold mt-1">—</div>
+      </div>
+      <div class="glass rounded-3xl p-6">
+        <div class="text-xs text-white/60">Sotuvlar (total)</div>
+        <div id="statSales" class="text-3xl font-extrabold mt-1">—</div>
+      </div>
+    </section>
+
+    <!-- Create course -->
+    <section class="glass rounded-3xl p-6 md:p-8">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">Kurs joylash</h1>
+          <p class="text-white/60 mt-2 text-sm">
+            Cover rasmni upload qiling (Cloudinary). Lessonlar: YouTube ID + matn + quiz (JSON).
+          </p>
+        </div>
+        <div class="text-xs text-white/50 text-right">
+          Quiz JSON namuna:
+          <div class="mt-2 rounded-2xl bg-white/5 border border-white/10 p-3 font-mono text-[11px] leading-relaxed">
+            [{"q":"2+2?","options":["3","4"],"answerIndex":1}]
+          </div>
+        </div>
+      </div>
+
+      <form id="courseForm" class="mt-6 grid lg:grid-cols-2 gap-4">
+        <div>
+          <label class="text-sm text-white/70">Sarlavha</label>
+          <input name="title" required maxlength="120"
+            class="mt-2 w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/10 outline-none focus:border-indigo-400/60"
+            placeholder="Masalan: Node.js Full Course" />
+        </div>
+
+        <div>
+          <label class="text-sm text-white/70">Kategoriya / Subkategoriya</label>
+          <div class="mt-2 grid grid-cols-2 gap-2">
+            <input name="category" required maxlength="40"
+              class="px-4 py-3 rounded-2xl bg-white/5 border border-white/10 outline-none focus:border-indigo-400/60"
+              placeholder="Kategoriya (Web)" />
+            <input name="subcategory" required maxlength="40"
+              class="px-4 py-3 rounded-2xl bg-white/5 border border-white/10 outline-none focus:border-indigo-400/60"
+              placeholder="Sub (Node.js)" />
+          </div>
+        </div>
+
+        <div class="lg:col-span-2">
+          <label class="text-sm text-white/70">Tavsif</label>
+          <textarea name="description" rows="3" required maxlength="600"
+            class="mt-2 w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/10 outline-none focus:border-indigo-400/60"
+            placeholder="Kurs haqida qisqacha..."></textarea>
+        </div>
+
+        <div class="lg:col-span-2">
+          <label class="text-sm text-white/70">Cover Image (upload)</label>
+          <div class="mt-2 flex items-center gap-2">
+            <input id="coverFile" type="file" accept="image/*"
+              class="block w-full text-sm text-white/70 file:mr-3 file:px-3 file:py-2 file:rounded-xl file:border-0 file:bg-white/10 file:text-white hover:file:bg-white/15">
+            <button id="uploadCover" type="button"
+              class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition text-sm">Upload</button>
+          </div>
+          <input id="coverUrl" name="coverImageUrl" readonly
+            class="mt-2 w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/10 outline-none"
+            placeholder="cover URL bu yerga tushadi" />
+        </div>
+
+        <div class="lg:col-span-2 grid md:grid-cols-3 gap-3">
+          <div class="glass rounded-3xl p-4">
+            <div class="font-semibold">Pullikmi?</div>
+            <div class="mt-3 flex items-center gap-2">
+              <input id="isPaid" type="checkbox" class="scale-110" />
+              <label for="isPaid" class="text-sm text-white/70">Pullik kurs</label>
+            </div>
+            <div class="mt-3">
+              <input id="price" type="number" min="0" value="0"
+                class="w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/10 outline-none focus:border-indigo-400/60"
+                placeholder="Narx (faqat pullik)" />
+            </div>
+          </div>
+
+          <div class="glass rounded-3xl p-4 md:col-span-2">
+            <div class="font-semibold">Lesson qo‘shish</div>
+            <div class="text-xs text-white/60 mt-1">Bir kursga ko‘p lesson qo‘shishingiz mumkin.</div>
+
+            <div class="mt-3 grid md:grid-cols-2 gap-2">
+              <input id="lTitle"
+                class="px-4 py-3 rounded-2xl bg-white/5 border border-white/10 outline-none focus:border-indigo-400/60"
+                placeholder="Lesson title" />
+              <input id="lYt"
+                class="px-4 py-3 rounded-2xl bg-white/5 border border-white/10 outline-none focus:border-indigo-400/60"
+                placeholder="YouTube ID (masalan: dQw4w9WgXcQ)" />
+            </div>
+
+            <textarea id="lText" rows="3"
+              class="mt-2 w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/10 outline-none focus:border-indigo-400/60"
+              placeholder="Lesson matni (ixtiyoriy)"></textarea>
+
+            <textarea id="lQuiz" rows="3"
+              class="mt-2 w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/10 outline-none focus:border-indigo-400/60"
+              placeholder='Quiz JSON (ixtiyoriy): [{"q":"?","options":["a","b"],"answerIndex":0}]'></textarea>
+
+            <div class="mt-2 flex gap-2">
+              <button id="addLesson" type="button"
+                class="px-4 py-2 rounded-xl bg-indigo-500/90 hover:bg-indigo-500 transition text-sm font-semibold">
+                Lesson qo‘shish
+              </button>
+              <button id="clearLessons" type="button"
+                class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition text-sm">
+                Tozalash
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-2">
+          <div class="flex items-center justify-between">
+            <div class="font-semibold">Lessonlar ro‘yxati</div>
+            <span id="lessCount" class="chip px-3 py-1 rounded-full text-xs text-white/70">0 ta</span>
+          </div>
+          <div id="lessons" class="mt-3 space-y-2"></div>
+        </div>
+
+        <div class="lg:col-span-2 flex flex-col md:flex-row gap-2 md:items-center md:justify-between">
+          <button class="px-6 py-3 rounded-2xl bg-emerald-500/90 hover:bg-emerald-500 transition font-semibold">
+            Kursni yaratish
+          </button>
+          <div id="msg" class="hidden rounded-2xl px-4 py-3 text-sm"></div>
+        </div>
+      </form>
+    </section>
+
+    <!-- My courses -->
+    <section class="glass rounded-3xl p-6 md:p-8">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-extrabold tracking-tight">Mening kurslarim</h2>
+          <p class="text-white/60 text-sm mt-2">Tahrirlash minimal (o‘chirish va ko‘rish). Kengaytirish mumkin.</p>
+        </div>
+        <button id="refresh" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition text-sm">
+          <i class="fa-solid fa-rotate-right mr-2"></i>Yangilash
+        </button>
+      </div>
+
+      <div id="myCourses" class="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+  </main>
+
+  <script>
+    const token = localStorage.getItem("token");
+    if(!token) location.href = "/login.html";
+
+    function esc(s){ return String(s||"").replace(/[&<>"']/g,m=>({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;" }[m])); }
+    function money(n){ return Number(n||0).toLocaleString("uz-UZ"); }
+
+    function showMsg(type, text){
+      const el = document.getElementById("msg");
+      el.classList.remove("hidden");
+      el.className = "rounded-2xl px-4 py-3 text-sm " + (type==="ok"
+        ? "bg-emerald-500/15 border border-emerald-400/30 text-emerald-100"
+        : "bg-rose-500/15 border border-rose-400/30 text-rose-100");
+      el.textContent = text;
+    }
+
+    async function api(url, opt={}){
+      opt.headers = Object.assign({}, opt.headers || {}, { Authorization: "Bearer " + token });
+      const r = await fetch(url, opt);
+      const d = await r.json().catch(()=>({ok:false}));
+      if (r.status === 401) {
+        localStorage.removeItem("token");
+        localStorage.removeItem("me");
+        location.href = "/login.html";
+      }
+      return d;
+    }
+
+    async function uploadImage(file){
+      const fd = new FormData();
+      fd.append("file", file);
+      const r = await fetch("/api/upload", { method:"POST", headers:{ Authorization:"Bearer "+token }, body: fd });
+      const d = await r.json().catch(()=>({ok:false}));
+      if(!d.ok) throw new Error(d.error || "UPLOAD_FAILED");
+      return d.url;
+    }
+
+    // Role guard
+    async function guard(){
+      const me = await api("/api/auth/me");
+      if(!me.ok) return;
+      document.getElementById("me").textContent = "@" + me.user.username + " • role: " + me.user.role;
+      if (me.user.role !== "teacher" && me.user.role !== "admin") {
+        alert("Teacher panel faqat teacher/admin uchun.");
+        location.href = "/profile.html";
+      }
+      localStorage.setItem("me", JSON.stringify(me.user));
+    }
+
+    // Lessons builder
+    let LESSONS = [];
+    function renderLessons(){
+      document.getElementById("lessCount").textContent = LESSONS.length + " ta";
+      const wrap = document.getElementById("lessons");
+      if(!LESSONS.length){
+        wrap.innerHTML = `<div class="text-sm text-white/60">Hozircha lesson qo‘shilmagan.</div>`;
+        return;
+      }
+      wrap.innerHTML = LESSONS.map((l, i) => `
+        <div class="glass rounded-3xl p-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="font-semibold">${i+1}. ${esc(l.title || "Lesson")}</div>
+              <div class="text-xs text-white/60 mt-1">YouTube: ${esc(l.youtubeId || "—")}</div>
+              <div class="text-xs text-white/60 mt-1 line-clamp-2">Text: ${esc((l.text||"").slice(0,140) || "—")}</div>
+              <div class="text-xs text-white/60 mt-1">Quiz: ${l.quiz?.length ? (l.quiz.length+" ta savol") : "—"}</div>
+            </div>
+            <button data-del="${i}" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition text-xs">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        </div>
+      `).join("");
+
+      wrap.querySelectorAll("button[data-del]").forEach(b=>{
+        b.addEventListener("click", ()=>{
+          const i = Number(b.dataset.del);
+          LESSONS.splice(i,1);
+          renderLessons();
+        });
+      });
+    }
+
+    function safeParseQuiz(txt){
+      if(!txt.trim()) return [];
+      const v = JSON.parse(txt);
+      if(!Array.isArray(v)) throw new Error("Quiz JSON array bo‘lishi kerak");
+      // normalize
+      return v.map(q => ({
+        q: String(q.q || ""),
+        options: Array.isArray(q.options) ? q.options.map(String) : [],
+        answerIndex: Number.isFinite(q.answerIndex) ? q.answerIndex : 0
+      }));
+    }
+
+    document.getElementById("addLesson").addEventListener("click", ()=>{
+      const title = document.getElementById("lTitle").value.trim();
+      const youtubeId = document.getElementById("lYt").value.trim();
+      const text = document.getElementById("lText").value.trim();
+      const quizTxt = document.getElementById("lQuiz").value;
+
+      try{
+        const quiz = safeParseQuiz(quizTxt);
+        LESSONS.push({ title, youtubeId, text, quiz });
+        document.getElementById("lTitle").value = "";
+        document.getElementById("lYt").value = "";
+        document.getElementById("lText").value = "";
+        document.getElementById("lQuiz").value = "";
+        renderLessons();
+      } catch(e){
+        alert("Quiz JSON xato: " + e.message);
+      }
+    });
+
+    document.getElementById("clearLessons").addEventListener("click", ()=>{
+      LESSONS = [];
+      renderLessons();
+    });
+
+    document.getElementById("uploadCover").addEventListener("click", async ()=>{
+      try{
+        const f = document.getElementById("coverFile").files[0];
+        if(!f) return showMsg("err","Cover rasm tanlang.");
+        showMsg("ok","Cover yuklanmoqda...");
+        const url = await uploadImage(f);
+        document.getElementById("coverUrl").value = url;
+        showMsg("ok","Cover yuklandi.");
+      } catch(e){
+        showMsg("err","Upload xato: " + e.message);
+      }
+    });
+
+    // Create course
+    document.getElementById("courseForm").addEventListener("submit", async (e)=>{
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const base = Object.fromEntries(fd.entries());
+
+      const isPaid = document.getElementById("isPaid").checked;
+      const price = Number(document.getElementById("price").value || 0);
+
+      if(!LESSONS.length) return showMsg("err","Kamida 1 ta lesson qo‘shing.");
+      if(isPaid && price <= 0) return showMsg("err","Pullik kurs uchun narx kiriting.");
+      if(!base.coverImageUrl) base.coverImageUrl = "";
+
+      const payload = {
+        title: base.title,
+        description: base.description,
+        category: base.category,
+        subcategory: base.subcategory,
+        coverImageUrl: base.coverImageUrl,
+        isPaid,
+        price: isPaid ? price : 0,
+        lessons: LESSONS
+      };
+
+      showMsg("ok","Yaratilmoqda...");
+      const d = await api("/api/teacher/courses", {
+        method:"POST",
+        headers:{ "Content-Type":"application/json", Authorization:"Bearer "+token },
+        body: JSON.stringify(payload)
+      });
+
+      if(!d.ok) return showMsg("err","Xatolik: " + (d.error || "UNKNOWN"));
+      showMsg("ok","Kurs yaratildi.");
+      LESSONS = [];
+      renderLessons();
+      e.target.reset();
+      document.getElementById("price").value = 0;
+      await loadMine();
+      await loadAnalytics();
+    });
+
+    // My courses
+    function courseCard(c){
+      const badge = c.isPaid
+        ? `<span class="chip px-3 py-1 rounded-full text-xs text-amber-100 border border-amber-300/20 bg-amber-500/15">Pullik: ${money(c.price)}</span>`
+        : `<span class="chip px-3 py-1 rounded-full text-xs text-emerald-100 border border-emerald-300/20 bg-emerald-500/15">Bepul</span>`;
+      return `
+        <div class="glass rounded-3xl p-5">
+          <div class="aspect-video rounded-2xl overflow-hidden border border-white/10 bg-black/40">
+            <img class="w-full h-full object-cover" src="${esc(c.coverImageUrl || "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=60")}" alt="">
+          </div>
+          <div class="mt-4">
+            <div class="font-extrabold">${esc(c.title)}</div>
+            <div class="text-white/60 text-sm mt-1 line-clamp-2">${esc(c.description)}</div>
+          </div>
+          <div class="mt-4 flex items-center justify-between gap-2">
+            ${badge}
+            <span class="text-xs text-white/50"><i class="fa-solid fa-eye mr-2"></i>${c.views ?? 0}</span>
+          </div>
+          <div class="mt-3 flex gap-2">
+            <a href="/course.html?id=${c._id}" class="w-full text-center px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition text-sm">
+              Ko‘rish
+            </a>
+            <button data-del="${c._id}" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition text-sm">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    async function loadMine(){
+      const d = await api("/api/teacher/courses");
+      const wrap = document.getElementById("myCourses");
+      if(!d.ok){
+        wrap.innerHTML = `<div class="glass rounded-2xl p-5 text-white/70">Yuklanmadi.</div>`;
+        return;
+      }
+      const list = d.courses || [];
+      if(!list.length){
+        wrap.innerHTML = `<div class="glass rounded-2xl p-5 text-white/70">Hozircha kurs yo‘q.</div>`;
+        return;
+      }
+      wrap.innerHTML = list.map(courseCard).join("");
+      wrap.querySelectorAll("button[data-del]").forEach(b=>{
+        b.addEventListener("click", async ()=>{
+          const id = b.dataset.del;
+          if(!confirm("O‘chirasizmi?")) return;
+          const r = await api("/api/teacher/courses/" + encodeURIComponent(id), { method:"DELETE" });
+          if(!r.ok) return alert("O‘chmadi: " + (r.error || "UNKNOWN"));
+          await loadMine();
+          await loadAnalytics();
+        });
+      });
+    }
+
+    async function loadAnalytics(){
+      const d = await api("/api/teacher/analytics");
+      if(!d.ok) return;
+      document.getElementById("statCourses").textContent = d.stats.courses;
+      document.getElementById("statViews").textContent = d.stats.views;
+      document.getElementById("statSales").textContent = d.stats.sales;
+    }
+
+    document.getElementById("refresh").addEventListener("click", async ()=>{
+      await loadMine();
+      await loadAnalytics();
+    });
+
+    document.getElementById("logout").addEventListener("click", ()=>{
+      localStorage.removeItem("token");
+      localStorage.removeItem("me");
+      location.href = "/";
+    });
+
+    guard().then(()=>{
+      renderLessons();
+      loadMine();
+      loadAnalytics();
+    });
+  </script>
+</body>
+</html>
